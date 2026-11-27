@@ -13,6 +13,18 @@ When tonight's last entry is done, I hope something of all this gratitude stays 
 
 Thank you for reading this one slowly, too.`;
 
+// The gate accepts only UTF-8 text of 1 to 1,000 characters that is not
+// only white space; fail loudly instead of writing an invalid entry.
+const codePoints = [...TEXT];
+if (codePoints.length < 1 || codePoints.length > 1000) {
+  throw new Error(
+    `entry text must be 1-1000 characters, got ${codePoints.length}`,
+  );
+}
+if (TEXT.trim().length === 0) {
+  throw new Error("entry text must not be only white space");
+}
+
 const outDir = "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), TEXT, "utf8");
